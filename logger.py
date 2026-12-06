@@ -20,6 +20,9 @@ def log_device(name, address, rssi):
     timestamp = datetime.now().strftime(
         "%Y-%m-%d %H:%M:%S"
     )
+    
+    print(f"LOGGED: {name} | {address} | {rssi}")
+
     with open(CSV_FILE, mode="a", newline="") as file:
         writer = csv.writer(file)
         writer.writerow([
