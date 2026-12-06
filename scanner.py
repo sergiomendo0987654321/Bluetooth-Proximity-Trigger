@@ -22,8 +22,14 @@ async def scan_devices():
     print(f"Found {len(devices)} device(s):\n")
 
     for index, device in enumerate(devices, start=1):
+
+        name = device.name
+        if not name:
+            name = "Unknown Device"
+
         print(f"Name: {device.name}")
         print(f"Address: {device.address}")
+        print(f"RSSI: {device.rssi}")
         print("-" * 40)
 
 
