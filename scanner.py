@@ -7,7 +7,7 @@ async def scan_devices():
     print(f"\n[{current_time}]")
     print("\nScanning for Bluetooth devices...\n")
     try:
-        devices = await BleakScanner.discover()
+        devices = await BleakScanner.discover(return_adv=True)
     except FileNotFoundError:
         raise SystemExit(
             "Bluetooth scanning requires an accessible system D-Bus and a running "
@@ -21,15 +21,12 @@ async def scan_devices():
 
     print(f"Found {len(devices)} device(s):\n")
 
-    for index, device in enumerate(devices, start=1):
+    for device, advertisement_data in devices.values():
+        name = device.name or advertisement_data.local_name or "Unknown Device"
 
-        name = device.name
-        if not name:
-            name = "Unknown Device"
-
-        print(f"Name: {device.name}")
+        print(f"Name: {name}")
         print(f"Address: {device.address}")
-        print(f"RSSI: {device.rssi}")
+        print(f"RSSI: {advertisement_data.rssi}")
         print("-" * 40)
 
 
