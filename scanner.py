@@ -1,6 +1,8 @@
 import asyncio
 from bleak import BleakScanner
 from datetime import datetime
+from logger import initialize_csv
+from logger import log_device
 
 async def scan_devices():
     current_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -29,8 +31,16 @@ async def scan_devices():
         print(f"RSSI: {advertisement_data.rssi}")
         print("-" * 40)
 
+        log_device(
+            name,
+            device.address,
+            advertisement_data.rssi
+        )
 
 async def main():
+
+    initialize_csv()
+
     while True:
         await scan_devices()
 
