@@ -1,10 +1,11 @@
 import asyncio
 from bleak import BleakScanner
-
+from datetime import datetime
 
 async def scan_devices():
+    current_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    print(f"\n[{current_time}]")
     print("\nScanning for Bluetooth devices...\n")
-
     try:
         devices = await BleakScanner.discover()
     except FileNotFoundError:
@@ -20,7 +21,7 @@ async def scan_devices():
 
     print(f"Found {len(devices)} device(s):\n")
 
-    for device in devices:
+    for index, device in enumerate(devices, start=1):
         print(f"Name: {device.name}")
         print(f"Address: {device.address}")
         print("-" * 40)
